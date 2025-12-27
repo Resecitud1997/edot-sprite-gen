@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Sprites para Redot Engine v4.4</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Redot Sprite Gen <span>AI Interface</span></h1>
+            <p>Sube tu referencia y genera assets para Redot v4.4</p>
+        </header>
+
+        <main>
+            <section class="control-panel">
+                <div class="upload-zone" id="drop-zone">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <p>Arrastra tu referencia aquí o <span>haz click para subir</span></p>
+                    <img id="preview-ref" class="hidden" alt="Referencia">
+                </div>
+
+                <div class="options">
+                    <label>Tipo de Asset:</label>
+                    <select id="assetType">
+                        <option value="character">Personaje (Character)</option>
+                        <option value="weapon">Arma (Weapon)</option>
+                        <option value="bot">Bot / Enemigo</option>
+                        <option value="item">Objeto (Item)</option>
+                    </select>
+
+                    <label>Estilo:</label>
+                    <select id="styleType">
+                        <option value="pixelart">Pixel Art (Bien definido)</option>
+                        <option value="handdrawn">Dibujo a Mano</option>
+                    </select>
+
+                    <button id="btn-generate" disabled>Generar Sprites</button>
+                </div>
+            </section>
+
+            <section class="results-area hidden" id="results-area">
+                <h2>Vista Previa del Pack</h2>
+                <div class="sprites-grid" id="sprites-grid">
+                    </div>
+                <button id="btn-download" class="primary-btn">Descargar Pack .ZIP para Redot</button>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
